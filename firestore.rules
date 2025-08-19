@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /usuarios/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        (request.resource.data.matricula in ['70029','6266','4144']);
+    }
+
+    match /relatorios/{docId} {
+      allow read, write, update, delete: if request.auth != null &&
+        (request.auth.token.email.split('@')[0] in ['70029','6266','4144']);
+      allow read: if request.auth != null &&
+        (resource.data.matricula == request.auth.token.email.split('@')[0]);
+      allow write, update, delete: if false;
+    }
+  }
+}

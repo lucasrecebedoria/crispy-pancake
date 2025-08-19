@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movebuss - Relatórios</title>
+</head>
+<body>
+  <h1>📊 Movebuss Relatórios</h1>
+
+  <!-- Login -->
+  <div id="loginDiv">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="password" id="senha" placeholder="Senha"><br>
+    <button onclick="login()">Entrar</button>
+    <button onclick="mostrarCadastro()">Cadastrar</button>
+  </div>
+
+  <!-- Cadastro -->
+  <div id="cadastroDiv" style="display:none;">
+    <h2>Cadastrar novo usuário</h2>
+    <input type="text" id="novaMatricula" placeholder="Matrícula"><br>
+    <input type="text" id="novoNome" placeholder="Nome"><br>
+    <input type="password" id="novaSenha" placeholder="Senha"><br>
+    <button onclick="cadastrar()">Cadastrar</button>
+    <button onclick="mostrarLogin()">Voltar</button>
+  </div>
+
+  <!-- Área logada -->
+  <div id="appDiv" style="display:none;">
+    <h2>Bem-vindo <span id="userMatricula"></span></h2>
+    <button onclick="logout()">Sair</button>
+
+    <div id="relatorioFormDiv" style="display:none;">
+      <h3>Novo Relatório (Admins)</h3>
+      <form id="relatorioForm" onsubmit="event.preventDefault(); salvarRelatorio();">
+        <input type="date" id="dataCaixa" required><br>
+        <input type="number" id="valor" placeholder="Valor" step="0.01" required><br>
+        <input type="text" id="matriculaRelatorio" placeholder="Matrícula do Recebedor" required><br>
+        <button type="submit">Salvar</button>
+      </form>
+    </div>
+
+    <h3>📋 Relatórios</h3>
+    <ul id="listaRelatorios"></ul>
+
+    <h3>📌 Resumo do Recebedor</h3>
+    <div id="resumoRecebedor"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
